@@ -4,14 +4,4 @@ __pycache__/
 .venv/
 .DS_Store
 
-# LaTeX build files
-*.aux
-*.bbl
-*.blg
-*.log
-*.out
-*.toc
-*.fdb_latexmk
-*.fls
-*.synctex.gz
-report/main.pdf
+report/

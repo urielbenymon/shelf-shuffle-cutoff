@@ -16,7 +16,6 @@ src/
 tests/              checks against brute force on small decks
 figures/            generated plots
 results/            generated tables (CSV)
-report/             LaTeX report and references
 ```
 
 ## Usage
