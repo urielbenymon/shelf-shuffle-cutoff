@@ -15,6 +15,7 @@ src/
   shelf_machine.py  the machine itself: exact enumeration and random shuffles
   scaling.py        log-space version for larger decks (n up to 3328)
   riffle.py         exact total variation for GSR riffle shuffles, for comparison
+  simulate_tv.py    Monte Carlo estimate of total variation for a 52-card deck
 tests/              checks against brute force on small decks
 figures/            generated plots
 results/            generated tables (CSV)
@@ -27,6 +28,7 @@ pip install -r requirements.txt
 python src/exact_tv.py     # writes figures/figure1_n52.{pdf,png} and results/figure1_n52.csv
 python src/scaling.py      # writes figures/scaling_tv.{pdf,png} and results/scaling_*.csv
 python src/riffle.py       # writes results/riffle_tv_n52.csv
+python src/simulate_tv.py  # writes results/simulated_tv_n52.csv
 python -m pytest           # runs the checks
 ```
 

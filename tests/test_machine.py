@@ -37,3 +37,24 @@ def test_monte_carlo_close_to_exact():
     exact = exact_distribution(n, m)
     for perm, p in exact.items():
         assert abs(counts[perm] / trials - float(p)) < 0.01
+
+
+def test_batch_shuffle_matches_reference_machine():
+    import numpy as np
+    from shelf_machine import shelf_shuffle
+    from simulate_tv import shelf_shuffle_batch
+
+    n, m, trials = 12, 4, 500
+    rng = np.random.default_rng(3)
+    state = rng.bit_generator.state
+    batch = shelf_shuffle_batch(n, m, trials, rng)
+
+    rng = np.random.default_rng(3)
+    rng.bit_generator.state = state
+    shelf = rng.integers(0, m, size=(trials, n))
+    on_top = rng.random((trials, n)) < 0.5
+    deck = tuple(range(n))
+    for i in range(trials):
+        # Card i is dealt at time n - 1 - i, so the choices in dealing order are reversed.
+        choices = [(int(shelf[i, c]), bool(on_top[i, c])) for c in reversed(range(n))]
+        assert tuple(batch[i]) == shelf_shuffle(deck, m, choices)
