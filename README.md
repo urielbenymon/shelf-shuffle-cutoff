@@ -13,6 +13,8 @@ src/
   valleys.py        counting permutations by number of valleys
   exact_tv.py       formula (2.3) and exact total variation; produces Figure 1
   shelf_machine.py  the machine itself: exact enumeration and random shuffles
+  scaling.py        log-space version for larger decks (n up to 3328)
+  riffle.py         exact total variation for GSR riffle shuffles, for comparison
 tests/              checks against brute force on small decks
 figures/            generated plots
 results/            generated tables (CSV)
@@ -23,10 +25,14 @@ results/            generated tables (CSV)
 ```
 pip install -r requirements.txt
 python src/exact_tv.py     # writes figures/figure1_n52.{pdf,png} and results/figure1_n52.csv
+python src/scaling.py      # writes figures/scaling_tv.{pdf,png} and results/scaling_*.csv
+python src/riffle.py       # writes results/riffle_tv_n52.csv
 python -m pytest           # runs the checks
 ```
 
 ## Notes
+
+- The exact values agree with Table 1 of Diaconis, Fulman & Holmes (2013) for the shelf shuffle and Table 1 of Bayer & Diaconis (1992) for riffle shuffles; both are checked in `tests/`.
 
 - All probabilities are computed with exact rational arithmetic, so the only floating-point step is the final conversion for plotting.
 - Theorem 1.1 is printed as `1 - 2*Phi(1/(12 c^2 sqrt(10)))`, which is negative. The proof in Section 3 gives `1 - 2*Phi(-1/(12 c^2 sqrt(10)))`, which is what `exact_tv.py` uses and what matches the paper's figure.
